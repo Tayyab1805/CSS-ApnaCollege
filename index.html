@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Tutorial - Apna College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Auth Modal -->
+    <!-- <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <button class="close-auth" id="closeAuth">&times;</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <p class="auth-error" id="loginError"></p>
+            </form>
+            
+            <form id="signupForm" class="auth-form">
+                <h2>Create Account</h2>
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create password (min 6 characters)" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+                <p class="auth-error" id="signupError"></p>
+            </form>
+        </div>
+    </div> -->
+
+    <!-- Main App Container -->
+    <!-- <div class="container" id="appContainer" style="display: none;"> -->
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <h1>CSS Mastery</h1>
+                </div>
+                <div class="user-section">
+                    <div class="user-info" id="userInfo">
+                        <span id="userName">Guest</span>
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+            
+            <div class="header-content">
+                <p class="subtitle">Complete CSS Tutorial by Apna College</p>
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search topics...">
+                        <button class="btn-clear" id="clearSearch">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <i class="fas fa-play-circle"></i>
+                <h3>Total Topics</h3>
+                <p id="totalTopics">52</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>Completed</h3>
+                <p id="completedCount">0</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Progress</h3>
+                <p id="progressPercent">0%</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3>Total Time</h3>
+                <p>5h 38m</p>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3><i class="fas fa-tasks"></i> Your Progress</h3>
+                <span id="progressText">0 of 52 topics completed</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <button class="btn-reset" id="resetProgress">Reset Progress</button>
+        </div>
+
+        <!-- Levels Container -->
+        <main class="levels-container">
+            <!-- Level 1 -->
+            <div class="level-card" data-level="1">
+                <div class="level-header">
+                    <h2><i class="fas fa-layer-group"></i> Level 1: Fundamentals</h2>
+                    <span class="level-time">1h 48m</span>
+                </div>
+                <div class="topics-list">
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=734" class="topic-item" data-topic="Level 1" data-time="734">Level 1 Introduction</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=947" class="topic-item" data-topic="Syntax" data-time="947">CSS Syntax</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=1193" class="topic-item" data-topic="Including CSS" data-time="1193">Including CSS</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=1728" class="topic-item" data-topic="Color" data-time="1728">Color</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=2050" class="topic-item" data-topic="Background Color" data-time="2050">Background Color</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=2384" class="topic-item" data-topic="Color System" data-time="2384">Color System</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=3280" class="topic-item" data-topic="Color Palette" data-time="3280">Color Palette</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=3398" class="topic-item" data-topic="Selectors" data-time="3398">Selectors</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=3895" class="topic-item practice" data-topic="Practice Set 1" data-time="3895">Practice Set 1</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=4646" class="topic-item" data-topic="Text" data-time="4646">Text</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=6122" class="topic-item" data-topic="Units in CSS" data-time="6122">Units in CSS</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=6532" class="topic-item practice" data-topic="Practice Set 2" data-time="6532">Practice Set 2</a>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="level-card" data-level="2">
+                <div class="level-header">
+                    <h2><i class="fas fa-cube"></i> Level 2: Box Model & Display</h2>
+                    <span class="level-time">1h 47m</span>
+                </div>
+                <div class="topics-list">
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=6944" class="topic-item" data-topic="Level 2" data-time="6944">Level 2 Introduction</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=6948" class="topic-item" data-topic="Box Model" data-time="6948">Box Model in CSS</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=7286" class="topic-item" data-topic="Height" data-time="7286">Height</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=7426" class="topic-item" data-topic="Width" data-time="7426">Width</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=7569" class="topic-item" data-topic="Border" data-time="7569">Border</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=8172" class="topic-item" data-topic="Padding" data-time="8172">Padding</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=8496" class="topic-item" data-topic="Margin" data-time="8496">Margin</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=8689" class="topic-item practice" data-topic="Practice Set 3" data-time="8689">Practice Set 3</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=9498" class="topic-item" data-topic="Display Property" data-time="9498">Display Property</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=10060" class="topic-item" data-topic="Visibility Property" data-time="10060">Visibility Property</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=10111" class="topic-item" data-topic="Alpha" data-time="10111">Alpha (Opacity)</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=10353" class="topic-item practice" data-topic="Practice Set 4" data-time="10353">Practice Set 4</a>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="level-card" data-level="3">
+                <div class="level-header">
+                    <h2><i class="fas fa-ruler-combined"></i> Level 3: Advanced Layout</h2>
+                    <span class="level-time">1h 31m</span>
+                </div>
+                <div class="topics-list">
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=10968" class="topic-item" data-topic="Level 3" data-time="10968">Level 3 Introduction</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=10975" class="topic-item" data-topic="Units in CSS 2" data-time="10975">Units in CSS</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=11066" class="topic-item" data-topic="Percentage" data-time="11066">Percentage</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=11359" class="topic-item" data-topic="em Units" data-time="11359">em Units</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=11597" class="topic-item" data-topic="rem Units" data-time="11597">rem Units</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=11697" class="topic-item" data-topic="Viewport Units" data-time="11697">vh and vw Units</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=11775" class="topic-item" data-topic="Position" data-time="11775">Position Property</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=11816" class="topic-item" data-topic="Static" data-time="11816">static Position</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=12060" class="topic-item" data-topic="Relative" data-time="12060">relative Position</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=12165" class="topic-item" data-topic="Absolute" data-time="12165">absolute Position</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=12386" class="topic-item" data-topic="Fixed" data-time="12386">fixed Position</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=12580" class="topic-item" data-topic="Sticky" data-time="12580">sticky Position</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=12649" class="topic-item" data-topic="z-index" data-time="12649">z-index</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=13010" class="topic-item" data-topic="Background Image" data-time="13010">Background Image</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=13225" class="topic-item" data-topic="Background Size" data-time="13225">Background Size</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=13374" class="topic-item" data-topic="Background Repeat" data-time="13374">Background Repeat</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=13426" class="topic-item practice" data-topic="Practice Set 5" data-time="13426">Practice Set 5</a>
+                </div>
+            </div>
+
+            <!-- Level 4 -->
+            <div class="level-card" data-level="4">
+                <div class="level-header">
+                    <h2><i class="fas fa-th-large"></i> Level 4: Flexbox & Responsive</h2>
+                    <span class="level-time">52m</span>
+                </div>
+                <div class="topics-list">
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=13833" class="topic-item" data-topic="Level 4" data-time="13833">Level 4 Introduction</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=13848" class="topic-item" data-topic="Flexbox" data-time="13848">Flexbox</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=14036" class="topic-item" data-topic="Flex Model" data-time="14036">The Flex Model</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=14297" class="topic-item" data-topic="Flex Direction" data-time="14297">Flexbox Direction</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=14633" class="topic-item" data-topic="Flex Container" data-time="14633">Flex Properties for Container</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=15059" class="topic-item" data-topic="Flex Items" data-time="15059">Flex Properties for Items</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=15516" class="topic-item practice" data-topic="Practice Set 6" data-time="15516">Practice Set 6</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=16495" class="topic-item" data-topic="Media Queries" data-time="16495">Media Queries</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=16996" class="topic-item practice" data-topic="Practice Set 7" data-time="16996">Practice Set 7</a>
+                </div>
+            </div>
+
+            <!-- Level 5 -->
+            <div class="level-card" data-level="5">
+                <div class="level-header">
+                    <h2><i class="fas fa-magic"></i> Level 5: Animations & Project</h2>
+                    <span class="level-time">51m</span>
+                </div>
+                <div class="topics-list">
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=17252" class="topic-item" data-topic="Level 5" data-time="17252">Level 5 Introduction</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=17306" class="topic-item" data-topic="Transition" data-time="17306">Transition</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=17944" class="topic-item" data-topic="Transform" data-time="17944">Transform</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=17966" class="topic-item" data-topic="Rotate" data-time="17966">rotate</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=18317" class="topic-item" data-topic="Scale" data-time="18317">scale</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=18540" class="topic-item" data-topic="Translate" data-time="18540">translate</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=18754" class="topic-item" data-topic="Skew" data-time="18754">skew</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=18817" class="topic-item" data-topic="Animation" data-time="18817">Animation</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=19515" class="topic-item" data-topic="Animation Shorthand" data-time="19515">Animation Shorthand</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=19680" class="topic-item" data-topic="Animation %" data-time="19680">Animation %</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=19771" class="topic-item practice" data-topic="Practice Set 8" data-time="19771">Practice Set 8</a>
+                    <a href="https://youtu.be/ESnrn1kAD4E?t=20313" class="topic-item project" data-topic="Amazon Clone" data-time="20313">Project: Amazon Clone</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>CSS Mastery Notes - All timestamps are accurate to seconds</p>
+            <p>Firebase Database Integration | User Progress Tracking</p>
+        </footer>
+
+        <!-- FAB -->
+        <button class="fab" id="scrollToTop">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Add this script section for Firebase config -->
+    <script>
+        // Your Firebase Configuration - REPLACE WITH YOUR ACTUAL CONFIG
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
